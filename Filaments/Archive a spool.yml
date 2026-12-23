@@ -1,0 +1,22 @@
+info:
+  name: Archive a spool
+  type: http
+  seq: 11
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/spools/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Archived, not deleted: print history refers to it.
+
+  Needs a token with the `filament:write` scope.

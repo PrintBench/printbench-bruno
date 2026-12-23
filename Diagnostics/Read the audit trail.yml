@@ -1,0 +1,62 @@
+info:
+  name: Read the audit trail
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/audit-events"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: category
+      value: ""
+      type: query
+      description: "One of: auth, user, model, library, storage, creator, tag, collection, print, request, printer, settings, integration, token, webhook, health, maintenance, diagnostics, backup"
+      disabled: true
+    - name: action
+      value: ""
+      type: query
+      disabled: true
+    - name: actorId
+      value: ""
+      type: query
+      disabled: true
+    - name: outcome
+      value: ""
+      type: query
+      description: "One of: success, failure"
+      disabled: true
+    - name: since
+      value: ""
+      type: query
+      disabled: true
+    - name: until
+      value: ""
+      type: query
+      disabled: true
+    - name: q
+      value: ""
+      type: query
+      disabled: true
+    - name: format
+      value: json
+      type: query
+      description: "One of: json, csv"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Newest first. `format=csv` answers with the same events as a CSV file (up to 5,000, ignoring `cursor` and `limit`), in the shape the admin page exports.
+
+  Needs a token with the `diagnostics:read` scope.

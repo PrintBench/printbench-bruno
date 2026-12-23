@@ -1,0 +1,32 @@
+info:
+  name: Change a model's details
+  type: http
+  seq: 3
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/models/:publicId"
+  params:
+    - name: publicId
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "creator": "Jo Maker",
+        "tags": [
+          "dragon",
+          "articulated"
+        ]
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Fields left out are unchanged; `null` clears. `tags` and `links` replace the whole set. A creator or tag named that does not exist yet is created. Where the library allows it, the change is also written to the sidecar file beside the model.
+
+  Needs a token with the `model:write` scope.

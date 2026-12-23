@@ -1,0 +1,29 @@
+info:
+  name: Remove a library
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/libraries/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "mode": "forget",
+        "confirmName": "The name of the library"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  `forget` drops the library and its models from PrintBench and leaves every file where it is; it happens at once. `delete_files` and `move` (managed libraries only) run in the background: the library shows `removing` until they finish. `confirmName` must be the library's name, so a wrong id cannot remove the wrong library.
+
+  Needs a token with the `library:write` scope.

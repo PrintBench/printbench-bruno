@@ -1,0 +1,23 @@
+info:
+  name: Browse folders a library can point at
+  type: http
+  seq: 10
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/system/folders"
+  params:
+    - name: path
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Only within the library roots the server was started with. Without `path`, lists the first root.
+
+  Needs a token with the `library:write` scope.

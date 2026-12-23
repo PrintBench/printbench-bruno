@@ -1,0 +1,29 @@
+info:
+  name: Change a library
+  type: http
+  seq: 4
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/libraries/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "scanCron": "0 3 * * *",
+        "scanEnabled": true
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Fields left out are unchanged. `scanCron` is a cron expression; `null` means manual scans only. Watching picks up changes on disk within a minute of them happening.
+
+  Needs a token with the `library:write` scope.

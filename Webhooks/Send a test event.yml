@@ -1,0 +1,22 @@
+info:
+  name: Send a test event
+  type: http
+  seq: 6
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/webhooks/:id/ping"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Sends `webhook.ping` to this webhook alone, whatever it is subscribed to. Follow the delivery to see how the receiver answered.
+
+  Needs a token with the `webhook:manage` scope.

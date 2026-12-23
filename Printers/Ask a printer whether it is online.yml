@@ -1,0 +1,22 @@
+info:
+  name: Ask a printer whether it is online
+  type: http
+  seq: 3
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/printers/:id/status"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Contacts the printer now, waiting up to ten seconds, and updates its `lastSeenAt`. For a `bambu` printer it answers with the latest report from Bambu Cloud instead. A `reference` printer has nothing to ask, so the answer is 409. Needs the role that may send files to printers.
+
+  Needs a token with the `printer:send` scope.

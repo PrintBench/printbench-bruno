@@ -1,0 +1,28 @@
+info:
+  name: Change a spool
+  type: http
+  seq: 10
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/spools/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "location": "Dry box 2"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  What is left is not changed here; record a measurement for that, so the stock ledger says why. `archived: false` brings back an archived spool.
+
+  Needs a token with the `filament:write` scope.

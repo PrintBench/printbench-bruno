@@ -1,0 +1,19 @@
+info:
+  name: Remove a webhook and its delivery log
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/webhooks/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: Needs a token with the `webhook:manage` scope.

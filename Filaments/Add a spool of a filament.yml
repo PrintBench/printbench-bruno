@@ -1,0 +1,32 @@
+info:
+  name: Add a spool of a filament
+  type: http
+  seq: 7
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/filaments/:id/spools"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "label": "Shelf A, 1",
+        "nominalWeight": 1000,
+        "emptyWeight": 200,
+        "purchaseCost": 24.99,
+        "lowStockThreshold": 150
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  `remaining` defaults to `nominalWeight`, a full spool.
+
+  Needs a token with the `filament:write` scope.

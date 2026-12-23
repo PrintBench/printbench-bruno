@@ -1,0 +1,18 @@
+info:
+  name: The user and token making this request
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/me"
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Use it to check a token works. `token.scopes` is what the token may ask for; `user.role` still limits what each scope allows.
+
+  Any working token can call this.

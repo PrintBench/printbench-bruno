@@ -1,0 +1,43 @@
+info:
+  name: List models
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/models"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: libraryId
+      value: ""
+      type: query
+      disabled: true
+    - name: creatorId
+      value: ""
+      type: query
+      disabled: true
+    - name: tagId
+      value: ""
+      type: query
+      disabled: true
+    - name: collectionId
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Models present on disk, ordered by name. Filters combine: every one given must match. For text search use `/search`.
+
+  Needs a token with the `model:read` scope.

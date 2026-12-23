@@ -1,0 +1,17 @@
+info:
+  name: This document
+  type: http
+  seq: 2
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/openapi.json"
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Needs no token: it describes the API and holds no data.
+
+  Needs no token.

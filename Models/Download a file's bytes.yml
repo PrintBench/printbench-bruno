@@ -1,0 +1,22 @@
+info:
+  name: Download a file's bytes
+  type: http
+  seq: 8
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/files/:id/content"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  The redirect target supports `Range` requests.
+
+  Needs a token with the `model:read` scope.

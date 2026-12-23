@@ -1,0 +1,30 @@
+info:
+  name: Change a webhook
+  type: http
+  seq: 4
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/webhooks/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "events": [
+          "*"
+        ]
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Setting `active` to true also clears a reason PrintBench switched it off for.
+
+  Needs a token with the `webhook:manage` scope.

@@ -1,0 +1,22 @@
+info:
+  name: Remove a request from the queue
+  type: http
+  seq: 8
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/queue/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Your own requests, or anyone's with a member role. To keep a record, set it `cancelled` instead.
+
+  Needs a token with the `queue:write` scope.

@@ -1,0 +1,18 @@
+info:
+  name: The events a webhook can receive
+  type: http
+  seq: 9
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/webhook-events"
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Every event has `type`, `timestamp` and `data`. `data` names the resource (`id`, and often `publicId` or `libraryId`) and gives `href`, the API path that returns it in full, so a receiver fetches the current state with a token. Deleted resources have no `href`. Events may arrive out of order and, rarely, twice: use `webhook-id` to drop repeats.
+
+  Needs a token with the `webhook:manage` scope.

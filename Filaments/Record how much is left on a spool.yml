@@ -1,0 +1,29 @@
+info:
+  name: Record how much is left on a spool
+  type: http
+  seq: 12
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/spools/:id/measurements"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "remaining": 640,
+        "reason": "Weighed"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Send `remaining` in grams, or `grossWeight`, the spool weighed whole, which needs the spool's empty weight (stored, or sent as `emptyWeight`). Written to the stock ledger as a correction with your reason.
+
+  Needs a token with the `filament:write` scope.

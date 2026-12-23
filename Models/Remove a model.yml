@@ -1,0 +1,27 @@
+info:
+  name: Remove a model
+  type: http
+  seq: 4
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/models/:publicId"
+  params:
+    - name: publicId
+      value: ""
+      type: path
+    - name: deleteFiles
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  By default the model is forgotten and its files are left where they are; later scans skip it. With `deleteFiles=true` its files are deleted from storage too, which a read-only library refuses. If any file cannot be deleted the model is kept and the answer is 409.
+
+  Needs a token with the `model:delete` scope.

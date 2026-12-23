@@ -1,0 +1,27 @@
+info:
+  name: List the printers a request can be assigned to
+  type: http
+  seq: 5
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/queue/printers"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Ordered by name. The same printers as `/printers`, for tokens that only have `queue:read`.
+
+  Needs a token with the `queue:read` scope.

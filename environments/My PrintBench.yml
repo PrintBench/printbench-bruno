@@ -1,0 +1,6 @@
+name: My PrintBench
+variables:
+  - name: baseUrl
+    value: https://printbench.example.com
+  - secret: true
+    name: token

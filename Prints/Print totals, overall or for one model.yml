@@ -1,0 +1,20 @@
+info:
+  name: Print totals, overall or for one model
+  type: http
+  seq: 3
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/prints/stats"
+  params:
+    - name: modelPublicId
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: Needs a token with the `print:read` scope.

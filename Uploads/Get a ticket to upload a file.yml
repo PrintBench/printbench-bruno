@@ -1,0 +1,31 @@
+info:
+  name: Get a ticket to upload a file
+  type: http
+  seq: 1
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/uploads"
+  headers:
+    - name: Idempotency-Key
+      value: "{{$guid}}"
+      description: "Any unique string, up to 255 printable characters. Sending the same call again with the same key within 24 hours returns the first answer (marked `Idempotent-Replayed: true`) instead of doing the work twice. A failed call does not keep its key."
+      disabled: true
+  body:
+    type: json
+    data: |-
+      {
+        "libraryId": "d0b1b7f3-0ada-4709-8a29-d8a296f6515f",
+        "path": "dragons/red-dragon.stl",
+        "size": 5242880
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Then send the file with any tus 1.0 client (https://tus.io) to `uploadUrl`, declaring the same `size`. The ticket is good for one file and six hours, and needs no Authorization header. Uploads resume after a dropped connection. A `.zip` is unpacked into a folder named after it. Follow progress at `/uploads/{id}`.
+
+  Needs a token with the `model:upload` scope.

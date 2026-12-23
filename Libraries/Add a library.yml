@@ -1,0 +1,25 @@
+info:
+  name: Add a library
+  type: http
+  seq: 2
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/libraries"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Uploads",
+        "kind": "managed"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  `in_place` points at a folder you already have (give `path`, one of the server's library roots; see `/system/folders`) or an S3 location (give `s3`), and is never written to. `managed` is a folder PrintBench owns for uploads and imports. A first scan is queued straight away.
+
+  Needs a token with the `library:write` scope.

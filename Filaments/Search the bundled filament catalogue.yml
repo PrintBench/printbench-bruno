@@ -1,0 +1,44 @@
+info:
+  name: Search the bundled filament catalogue
+  type: http
+  seq: 9
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/filament-catalog"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: q
+      value: ""
+      type: query
+      disabled: true
+    - name: material
+      value: ""
+      type: query
+      disabled: true
+    - name: diameterMm
+      value: ""
+      type: query
+      disabled: true
+    - name: discontinued
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Read-only data from the Open Filament Database snapshot bundled with this release. Discontinued products are left out unless `discontinued=true`.
+
+  Needs a token with the `filament:read` scope.

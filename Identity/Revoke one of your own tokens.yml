@@ -1,0 +1,22 @@
+info:
+  name: Revoke one of your own tokens
+  type: http
+  seq: 3
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/me/tokens/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Works on the token making the request too, which is how an integration signs itself out.
+
+  Any working token can call this.

@@ -1,0 +1,28 @@
+info:
+  name: Change a queue request, move it along, or link it to a model
+  type: http
+  seq: 7
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/queue/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "status": "printing"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Fields left out are unchanged; `null` clears. Anyone may change their own open request; marking one `printing`, `done` or `failed`, assigning a printer, or changing someone else's, needs a member. Marking a linked request `done` or `failed` logs a print of its model. Going back to `requested` withdraws that print; `reprint` keeps it. `modelPublicId: null` unlinks it.
+
+  Needs a token with the `queue:write` scope.

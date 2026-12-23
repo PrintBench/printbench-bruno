@@ -1,0 +1,22 @@
+info:
+  name: Like a model
+  type: http
+  seq: 2
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/v1/models/:publicId/like"
+  params:
+    - name: publicId
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Idempotent: liking a model already liked changes nothing.
+
+  Needs a token with the `like:write` scope.

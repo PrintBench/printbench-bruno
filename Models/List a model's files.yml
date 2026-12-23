@@ -1,0 +1,22 @@
+info:
+  name: List a model's files
+  type: http
+  seq: 6
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/models/:publicId/files"
+  params:
+    - name: publicId
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Ordered by category, then filename. A model rarely has more than a page of them.
+
+  Needs a token with the `model:read` scope.

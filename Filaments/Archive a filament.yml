@@ -1,0 +1,22 @@
+info:
+  name: Archive a filament
+  type: http
+  seq: 5
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/filaments/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Archived, not deleted: print history refers to it. Its spools leave the stock totals. PATCH `archived: false` to bring it back.
+
+  Needs a token with the `filament:write` scope.

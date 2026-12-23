@@ -1,0 +1,23 @@
+info:
+  name: Stop ignoring problems
+  type: http
+  seq: 4
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/problems/unignore"
+  body:
+    type: json
+    data: |-
+      {
+        "ids": [
+          "8f14e45f-ceea-467f-a8d4-3c2b1a0f9e87"
+        ]
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: Needs a token with the `health:write` scope.

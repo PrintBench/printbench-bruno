@@ -1,0 +1,19 @@
+info:
+  name: Get a printer
+  type: http
+  seq: 2
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/printers/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: Needs a token with the `printer:read` scope.

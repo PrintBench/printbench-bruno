@@ -1,0 +1,31 @@
+info:
+  name: Add a filament
+  type: http
+  seq: 2
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/filaments"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Galaxy Black PLA",
+        "material": "PLA",
+        "brand": "Prusament",
+        "colorName": "Galaxy Black",
+        "colorHex": "#1a1a1a",
+        "diameterMm": 1.75,
+        "nozzleTempC": 215,
+        "bedTempC": 60
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  A filament is the kind of material; add spools of it to track stock.
+
+  Needs a token with the `filament:write` scope.

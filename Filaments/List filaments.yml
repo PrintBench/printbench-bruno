@@ -1,0 +1,32 @@
+info:
+  name: List filaments
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/filaments"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: archived
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Ordered by name. Archived ones are left out unless `archived=true`.
+
+  Needs a token with the `filament:read` scope.

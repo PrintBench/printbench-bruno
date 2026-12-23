@@ -1,0 +1,32 @@
+info:
+  name: List libraries
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/libraries"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: acceptsUploads
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Ordered by name. `?acceptsUploads=true` lists only the libraries an upload or import can go to.
+
+  Needs a token with the `library:read` scope.

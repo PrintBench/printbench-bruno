@@ -1,0 +1,27 @@
+info:
+  name: What removing a library would do
+  type: http
+  seq: 6
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/libraries/:id/removal-preview"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: countFiles
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Which removal modes are open, and where models could be moved. With `countFiles=true` it also counts what `delete_files` would delete, which walks the library and can take a while.
+
+  Needs a token with the `library:write` scope.

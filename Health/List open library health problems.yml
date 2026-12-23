@@ -1,0 +1,46 @@
+info:
+  name: List open library health problems
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/problems"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: libraryId
+      value: ""
+      type: query
+      disabled: true
+    - name: kind
+      value: ""
+      type: query
+      description: "One of: missing, empty, duplicate_digest, no_license, no_creator, no_image, no_tags, nested_model, unparseable"
+      disabled: true
+    - name: severity
+      value: ""
+      type: query
+      description: "One of: info, warning, danger"
+      disabled: true
+    - name: ignored
+      value: ""
+      type: query
+      description: "One of: 0, 1, true, false"
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Worst first, then oldest. Ignored problems are left out unless `ignored=true`.
+
+  Needs a token with the `health:read` scope.

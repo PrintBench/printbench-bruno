@@ -1,0 +1,52 @@
+info:
+  name: List the print queue
+  type: http
+  seq: 1
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/queue"
+  params:
+    - name: limit
+      value: "50"
+      type: query
+      disabled: true
+    - name: cursor
+      value: ""
+      type: query
+      disabled: true
+    - name: status
+      value: ""
+      type: query
+      disabled: true
+    - name: modelPublicId
+      value: ""
+      type: query
+      disabled: true
+    - name: requesterId
+      value: ""
+      type: query
+      disabled: true
+    - name: printerId
+      value: ""
+      type: query
+      disabled: true
+    - name: due
+      value: ""
+      type: query
+      description: "One of: overdue, soon"
+      disabled: true
+    - name: q
+      value: ""
+      type: query
+      disabled: true
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Open requests come first, most urgent first: by priority, then due date, then how long they have waited. Asking only for `done` and `cancelled` lists them newest first instead. `failed` and `reprint` count as open. Pages follow queue order, which changes as work is done.
+
+  Needs a token with the `queue:read` scope.

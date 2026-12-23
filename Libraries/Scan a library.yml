@@ -1,0 +1,28 @@
+info:
+  name: Scan a library
+  type: http
+  seq: 7
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/libraries/:id/scans"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "mode": "fast"
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Queues a scan; `queued: false` means one was already waiting, which will pick up the same changes. Follow it at `/libraries/{id}/scans`. `force` (re-read every file) and `restoreSidecars` need an admin and a token holding `library:write` too.
+
+  Needs a token with the `library:scan` scope.

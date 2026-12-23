@@ -1,0 +1,25 @@
+info:
+  name: Send a delivery again now
+  type: http
+  seq: 8
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/webhooks/:id/deliveries/:deliveryId/retry"
+  params:
+    - name: id
+      value: ""
+      type: path
+    - name: deliveryId
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  A delivery that had given up gets one more attempt.
+
+  Needs a token with the `webhook:manage` scope.

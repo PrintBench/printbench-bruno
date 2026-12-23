@@ -1,0 +1,21 @@
+opencollection: 1.0.0
+info:
+  name: PrintBench API
+  version: 0.16.0
+request:
+  auth:
+    type: bearer
+    token: "{{token}}"
+docs:
+  content: |-
+    The REST API of [PrintBench](https://printbench.app), as of v0.16.0.
+
+    1. Choose the **My PrintBench** environment and set `baseUrl` to the address of your instance, with no slash at the end.
+    2. In PrintBench, make a token in **Account settings → API tokens**. Start with the **Read only** preset. Paste it into `token`; Bruno keeps it out of the collection files.
+    3. Send **Identity → The user and token making this request** to check both.
+
+    Requests act on your real library, as you. Read the body before sending anything that is not a `GET`.
+
+    Full documentation: https://docs.printbench.app/api/
+  type: text/markdown
+bundled: false

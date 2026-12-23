@@ -1,0 +1,29 @@
+info:
+  name: Change a filament
+  type: http
+  seq: 4
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/v1/filaments/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "nozzleTempC": 220,
+        "bedTempC": 65
+      }
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  `archived: false` brings back an archived filament.
+
+  Needs a token with the `filament:write` scope.

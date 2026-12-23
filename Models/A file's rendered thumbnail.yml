@@ -1,0 +1,22 @@
+info:
+  name: A file's rendered thumbnail
+  type: http
+  seq: 9
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/files/:id/thumbnail"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  A WebP image. The bytes for a given file only change when the file does.
+
+  Needs a token with the `model:read` scope.
