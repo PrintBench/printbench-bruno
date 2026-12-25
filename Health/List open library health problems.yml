@@ -21,7 +21,7 @@ http:
     - name: kind
       value: ""
       type: query
-      description: "One of: missing, empty, duplicate_digest, no_license, no_creator, no_image, no_tags, nested_model, unparseable"
+      description: "One of: missing, empty, duplicate_digest, no_license, no_creator, no_image, no_tags, nested_model, unparseable, duplicate_model"
       disabled: true
     - name: severity
       value: ""

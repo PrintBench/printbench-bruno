@@ -1,0 +1,22 @@
+info:
+  name: Remove a maintenance record made by mistake
+  type: http
+  seq: 3
+http:
+  method: DELETE
+  url: "{{baseUrl}}/api/v1/maintenance/records/:id"
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  The record before it, if any, counts again. Members may remove their own and admins anyone's; somebody else's answers 404.
+
+  Needs a token with the `print:write` scope.
