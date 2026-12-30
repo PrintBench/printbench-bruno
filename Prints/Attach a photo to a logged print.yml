@@ -1,0 +1,27 @@
+info:
+  name: Attach a photo to a logged print
+  type: http
+  seq: 8
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/prints/:id/photos"
+  headers:
+    - name: Idempotency-Key
+      value: "{{$guid}}"
+      description: "Any unique string, up to 255 printable characters. Sending the same call again with the same key within 24 hours returns the first answer (marked `Idempotent-Replayed: true`) instead of doing the work twice. A failed call does not keep its key."
+      disabled: true
+  params:
+    - name: id
+      value: ""
+      type: path
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Send one JPEG, PNG or WebP as the raw request body, up to 25 MiB. The server derives the model from the print, strips metadata and stores display and thumbnail images.
+
+  Needs a token with the `print:write` scope.

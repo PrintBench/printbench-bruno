@@ -17,6 +17,6 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: false
 docs: |-
-  Contacts the printer now, waiting up to ten seconds, and updates its `lastSeenAt`. For a `bambu` printer it answers with the latest report from Bambu Cloud instead. A `reference` printer has nothing to ask, so the answer is 409. Needs the role that may send files to printers.
+  Contacts the printer now, waiting up to ten seconds, and updates its `lastSeenAt`. For a `bambu` printer it answers with the latest report from Bambu Cloud instead, including its nozzle and bed temperatures while it is online. A `reference` printer has nothing to ask, so the answer is 409. Needs the role that may send files to printers.
 
   Needs a token with the `printer:send` scope.
