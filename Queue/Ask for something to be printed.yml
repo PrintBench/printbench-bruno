@@ -28,6 +28,6 @@ settings:
   maxRedirects: 5
   forwardAuthorizationHeader: false
 docs: |-
-  Without `modelPublicId`, a model whose name matches the title exactly is linked automatically. One request per call; send several calls for a batch.
+  Without `modelPublicId`, a model whose name matches the title exactly is linked automatically. Each copy is a request of its own, with its own reference and status: a `quantity` of 4 adds four requests with a `quantity` of 1. The response is the first, and `alsoAdded` lists the rest.
 
   Needs a token with the `queue:write` scope.

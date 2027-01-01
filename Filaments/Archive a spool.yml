@@ -1,7 +1,7 @@
 info:
   name: Archive a spool
   type: http
-  seq: 11
+  seq: 12
 http:
   method: DELETE
   url: "{{baseUrl}}/api/v1/spools/:id"

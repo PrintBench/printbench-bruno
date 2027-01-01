@@ -1,0 +1,27 @@
+info:
+  name: Look up a scanned label or barcode
+  type: http
+  seq: 10
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/filament-lookup?code="
+  params:
+    - name: code
+      value: ""
+      type: query
+  auth: inherit
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+docs: |-
+  Takes what a scanner read: a spool label's link or code, or the manufacturer's barcode. Answers 200 with `kind: unknown` when nothing matches, so a 404 means the server is older than this endpoint.
+
+  - `spool`: a label. `spool` and `filament` are the roll it is on.
+  - `unused_label`: a label that is not on a roll yet. Save `code` with a spool to put it on one.
+  - `product`: a barcode. `spool` is the last roll added with it, if any, and `matches` is what the catalogue sells under it, which can be several colours.
+  - `unknown`: save `barcode` with a spool and it will be found next time. It is null when the code cannot be saved.
+
+  Needs a token with the `filament:read` scope.

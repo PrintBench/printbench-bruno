@@ -17,7 +17,7 @@ http:
     - name: category
       value: ""
       type: query
-      description: "One of: auth, user, model, library, storage, creator, tag, collection, print, request, printer, settings, integration, token, webhook, health, maintenance, diagnostics, backup"
+      description: "One of: auth, user, model, library, storage, creator, tag, collection, project, print, request, printer, settings, integration, token, webhook, health, maintenance, diagnostics, backup"
       disabled: true
     - name: action
       value: ""

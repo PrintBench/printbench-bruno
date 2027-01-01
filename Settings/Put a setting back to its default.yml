@@ -9,7 +9,7 @@ http:
     - name: key
       value: ""
       type: path
-      description: "One of: siteName, publicSharing, defaultRole, missingGraceDays, viewerMaxBytes, trackMetadataProblems, writeSidecars, auditRetentionDays, logRetentionDays, updateChecks, apiTokenMaxLifetimeDays, apiTokenAllowNonExpiring, apiRequestsPerMinute, webhookAllowPrivateNetworks, cameraSnapshotRetentionDays, queueReferencePrefix"
+      description: "One of: siteName, publicSharing, defaultRole, missingGraceDays, viewerMaxBytes, trackMetadataProblems, writeSidecars, auditRetentionDays, logRetentionDays, updateChecks, apiTokenMaxLifetimeDays, apiTokenAllowNonExpiring, apiRequestsPerMinute, webhookAllowPrivateNetworks, cameraSnapshotRetentionDays, queueReferencePrefix, electricityPricePerKwh, printerPowerWatts"
   auth: inherit
 settings:
   encodeUrl: true
